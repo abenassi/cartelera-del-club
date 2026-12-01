@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function conSesion() { return request.auth != null; }
+    function esCoordinadora() {
+      return conSesion() && exists(/databases/$(db)/documents/coordinadoras/$(request.auth.uid));
+    }
+
+    // Cualquiera ve las actividades. Solo una coordinadora publica, edita o borra.
+    match /actividades/{actividad} {
+      allow read: if true;
+      allow write: if esCoordinadora();
+
+      // Cada persona se anota y se borra a sí misma. La lista completa solo la ve una coordinadora.
+      match /anotados/{uid} {
+        allow read: if conSesion() && (request.auth.uid == uid || esCoordinadora());
+        allow create, update: if conSesion() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['nombre', 'mail', 'cuando'])
+          && request.resource.data.mail == request.auth.token.email;
+        allow delete: if conSesion() && (request.auth.uid == uid || esCoordinadora());
+      }
+    }
+
+    // Quién es coordinadora se carga a mano desde la consola de Firebase. Cada una solo ve su propia ficha.
+    match /coordinadoras/{uid} {
+      allow read: if conSesion() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

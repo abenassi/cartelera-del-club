@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartelera del club</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Cartelera del club</h1>
+    <div id="sesion">
+      <span id="quien"></span>
+      <button id="entrar" hidden>Entrar con Google</button>
+      <button id="salir" class="secundario" hidden>Salir</button>
+    </div>
+  </header>
+
+  <p id="aviso" class="aviso" hidden></p>
+
+  <main>
+    <section id="actividades" aria-live="polite"></section>
+
+    <section id="publicar" hidden>
+      <h2>Publicar una actividad</h2>
+      <form id="form-actividad">
+        <label>Título <input name="titulo" required maxlength="80"></label>
+        <label>Fecha y hora <input name="fecha" type="datetime-local" required></label>
+        <label>Lugar <input name="lugar" required maxlength="80"></label>
+        <label>Descripción <textarea name="descripcion" rows="3" maxlength="400"></textarea></label>
+        <button>Publicar</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
